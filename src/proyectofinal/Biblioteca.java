@@ -26,11 +26,10 @@ public class Biblioteca extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        txtAutor = new javax.swing.JPanel();
+        tblMaterial = new javax.swing.JPanel();
+        jLabel1 = new javax.swing.JLabel();
         txtTitulo = new javax.swing.JTextField();
         txtCodigo = new javax.swing.JTextField();
-        jLabel1 = new javax.swing.JLabel();
-        jTextField3 = new javax.swing.JTextField();
         txtAnio = new javax.swing.JTextField();
         txtExtra1 = new javax.swing.JTextField();
         txtExtra2 = new javax.swing.JTextField();
@@ -47,12 +46,13 @@ public class Biblioteca extends javax.swing.JPanel {
         btnLimpiar = new javax.swing.JButton();
         tblMateriales = new javax.swing.JScrollPane();
         jTable1 = new javax.swing.JTable();
+        txtAutor = new javax.swing.JTextField();
+
+        jLabel1.setText("BIBLIOTECA TECSUP");
 
         txtTitulo.addActionListener(this::txtTituloActionPerformed);
 
         txtCodigo.addActionListener(this::txtCodigoActionPerformed);
-
-        jLabel1.setText("BIBLIOTECA TECSUP");
 
         txtExtra1.addActionListener(this::txtExtra1ActionPerformed);
 
@@ -77,10 +77,13 @@ public class Biblioteca extends javax.swing.JPanel {
         btnRegistrar.addActionListener(this::btnRegistrarActionPerformed);
 
         btnListar.setText("Listar");
+        btnListar.addActionListener(this::btnListarActionPerformed);
 
         btnEliminar.setText("Eliminar");
+        btnEliminar.addActionListener(this::btnEliminarActionPerformed);
 
         btnLimpiar.setText("Limpiar");
+        btnLimpiar.addActionListener(this::btnLimpiarActionPerformed);
 
         tblMateriales.setForeground(new java.awt.Color(255, 51, 51));
 
@@ -97,88 +100,90 @@ public class Biblioteca extends javax.swing.JPanel {
         ));
         tblMateriales.setViewportView(jTable1);
 
-        javax.swing.GroupLayout txtAutorLayout = new javax.swing.GroupLayout(txtAutor);
-        txtAutor.setLayout(txtAutorLayout);
-        txtAutorLayout.setHorizontalGroup(
-            txtAutorLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(txtAutorLayout.createSequentialGroup()
+        txtAutor.addActionListener(this::txtAutorActionPerformed);
+
+        javax.swing.GroupLayout tblMaterialLayout = new javax.swing.GroupLayout(tblMaterial);
+        tblMaterial.setLayout(tblMaterialLayout);
+        tblMaterialLayout.setHorizontalGroup(
+            tblMaterialLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(tblMaterialLayout.createSequentialGroup()
                 .addGap(54, 54, 54)
-                .addGroup(txtAutorLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, txtAutorLayout.createSequentialGroup()
-                        .addGroup(txtAutorLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(tblMaterialLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, tblMaterialLayout.createSequentialGroup()
+                        .addGroup(tblMaterialLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel2)
                             .addComponent(jLabel3)
                             .addComponent(jLabel4))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED))
-                    .addGroup(txtAutorLayout.createSequentialGroup()
+                    .addGroup(tblMaterialLayout.createSequentialGroup()
                         .addComponent(jLabel5)
                         .addGap(21, 21, 21)))
-                .addGroup(txtAutorLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                .addGroup(tblMaterialLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                     .addComponent(txtAnio, javax.swing.GroupLayout.DEFAULT_SIZE, 132, Short.MAX_VALUE)
                     .addComponent(txtCodigo, javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(txtTitulo, javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jTextField3, javax.swing.GroupLayout.Alignment.LEADING))
+                    .addComponent(txtAutor))
                 .addGap(31, 31, 31)
-                .addGroup(txtAutorLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addGroup(txtAutorLayout.createSequentialGroup()
+                .addGroup(tblMaterialLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addGroup(tblMaterialLayout.createSequentialGroup()
                         .addComponent(jLabel6)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(txtExtra1, javax.swing.GroupLayout.PREFERRED_SIZE, 96, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(txtAutorLayout.createSequentialGroup()
+                    .addGroup(tblMaterialLayout.createSequentialGroup()
                         .addComponent(jLabel7)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(txtExtra2, javax.swing.GroupLayout.PREFERRED_SIZE, 96, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(cmbTipo, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(txtAutorLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                .addGroup(tblMaterialLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(btnListar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(btnLimpiar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(btnRegistrar, javax.swing.GroupLayout.DEFAULT_SIZE, 121, Short.MAX_VALUE)
                     .addComponent(btnEliminar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-            .addGroup(txtAutorLayout.createSequentialGroup()
+            .addGroup(tblMaterialLayout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(tblMateriales, javax.swing.GroupLayout.PREFERRED_SIZE, 577, javax.swing.GroupLayout.PREFERRED_SIZE))
-            .addGroup(txtAutorLayout.createSequentialGroup()
+            .addGroup(tblMaterialLayout.createSequentialGroup()
                 .addGap(237, 237, 237)
                 .addComponent(jLabel1))
         );
-        txtAutorLayout.setVerticalGroup(
-            txtAutorLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(txtAutorLayout.createSequentialGroup()
+        tblMaterialLayout.setVerticalGroup(
+            tblMaterialLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(tblMaterialLayout.createSequentialGroup()
                 .addGap(28, 28, 28)
                 .addComponent(jLabel1)
                 .addGap(18, 18, 18)
-                .addGroup(txtAutorLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(txtAutorLayout.createSequentialGroup()
-                        .addGroup(txtAutorLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                .addGroup(tblMaterialLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(tblMaterialLayout.createSequentialGroup()
+                        .addGroup(tblMaterialLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(txtCodigo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jLabel2))
                         .addGap(18, 18, 18)
-                        .addGroup(txtAutorLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addGroup(tblMaterialLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(txtTitulo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jLabel3))
                         .addGap(18, 18, 18)
-                        .addGroup(txtAutorLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jTextField3, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel4))
+                        .addGroup(tblMaterialLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel4)
+                            .addComponent(txtAutor, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(18, 18, 18)
-                        .addGroup(txtAutorLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addGroup(tblMaterialLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(txtAnio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jLabel5)))
-                    .addGroup(txtAutorLayout.createSequentialGroup()
-                        .addGroup(txtAutorLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addGroup(tblMaterialLayout.createSequentialGroup()
+                        .addGroup(tblMaterialLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(txtExtra1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jLabel6))
                         .addGap(18, 18, 18)
-                        .addGroup(txtAutorLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addGroup(tblMaterialLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(jLabel7)
                             .addComponent(txtExtra2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                    .addGroup(txtAutorLayout.createSequentialGroup()
+                    .addGroup(tblMaterialLayout.createSequentialGroup()
                         .addComponent(btnRegistrar)
                         .addGap(18, 18, 18)
                         .addComponent(btnListar)
                         .addGap(18, 18, 18)
-                        .addGroup(txtAutorLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addGroup(tblMaterialLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                             .addComponent(btnEliminar)
                             .addComponent(cmbTipo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addGap(18, 18, 18)
@@ -194,20 +199,59 @@ public class Biblioteca extends javax.swing.JPanel {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(txtAutor, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(tblMaterial, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addContainerGap())
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(txtAutor, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(tblMaterial, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addContainerGap())
         );
     }// </editor-fold>//GEN-END:initComponents
-
+    private MaterialDAO dao = new MaterialDAO();
+    
     private void btnRegistrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegistrarActionPerformed
-        // TODO add your handling code here:
+       
+    try {
+        if (txtCodigo.getText().isEmpty() || txtTitulo.getText().isEmpty() ||
+            txtAutor.getText().isEmpty() || txtAnio.getText().isEmpty() ||
+            txtExtra1.getText().isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Por favor, llene todos los campos.");
+            return;
+        }
+
+        int codigo = Integer.parseInt(txtCodigo.getText());
+        String titulo = txtTitulo.getText();
+        String autor = txtAutor.getText();
+        int anio = Integer.parseInt(txtAnio.getText());
+        String extra1 = txtExtra1.getText();
+        String tipo = cmbTipo.getSelectedItem().toString();
+
+        Material m;
+        if (tipo.equals("Libro")) {
+            if (txtExtra2.getText().isEmpty()) {
+                javax.swing.JOptionPane.showMessageDialog(this, "Ingrese las páginas del libro.");
+                return;
+            }
+            m = new Libro(codigo, titulo, autor, anio, extra1, Integer.parseInt(txtExtra2.getText()));
+        } else if (tipo.equals("Revista")) {
+                m = new Revista(codigo, titulo, autor, anio, extra1);
+            } else {
+            m = new Tesis(codigo, titulo, autor, anio, extra1);
+        }
+
+        if (dao.registrarMaterial(m)) {
+            javax.swing.JOptionPane.showMessageDialog(this,
+                "¡Material registrado! Préstamo: " + m.calcularDiasPrestamo() + " días.");
+            btnLimpiarActionPerformed(evt);
+                }
+    } catch (NumberFormatException e) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Código, año y páginas deben ser números.");
+    } catch (Exception e) {
+        javax.swing.JOptionPane.showMessageDialog(this, "Error: " + e.getMessage());
+    }
     }//GEN-LAST:event_btnRegistrarActionPerformed
 
     private void txtCodigoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtCodigoActionPerformed
@@ -230,6 +274,49 @@ public class Biblioteca extends javax.swing.JPanel {
         // TODO add your handling code here:
     }//GEN-LAST:event_txtExtra2ActionPerformed
 
+    private void btnLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiarActionPerformed
+    txtCodigo.setText("");
+    txtTitulo.setText("");
+    txtAutor.setText("");
+    txtAnio.setText("");
+    txtExtra1.setText("");
+    txtExtra2.setText("");
+    cmbTipo.setSelectedIndex(0);
+    }//GEN-LAST:event_btnLimpiarActionPerformed
+
+    private void btnListarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnListarActionPerformed
+javax.swing.table.DefaultTableModel modelo =
+    (javax.swing.table.DefaultTableModel) jTable1.getModel();
+    modelo.setRowCount(0);
+
+    for (Material m : dao.listarMateriales()) {
+        modelo.addRow(new Object[]{
+            m.getCodigo(), m.getTitulo(), m.getAutor(), m.getAnio(),
+            m.getTipo(), m.estaDisponible() ? "Sí" : "No"
+        });
+    }    }//GEN-LAST:event_btnListarActionPerformed
+
+    private void btnEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEliminarActionPerformed
+    try {
+        if (txtCodigo.getText().isEmpty()) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Ingrese el código a eliminar.");
+            return;
+        }
+        int codigo = Integer.parseInt(txtCodigo.getText());
+        if (dao.eliminarMaterial(codigo)) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Material eliminado.");
+            btnLimpiarActionPerformed(evt);
+        } else {
+            javax.swing.JOptionPane.showMessageDialog(this, "No se encontró ese código.");
+        }
+    } catch (NumberFormatException e) {
+        javax.swing.JOptionPane.showMessageDialog(this, "El código debe ser un número.");
+    }    }//GEN-LAST:event_btnEliminarActionPerformed
+
+    private void txtAutorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtAutorActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtAutorActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnEliminar;
@@ -245,10 +332,10 @@ public class Biblioteca extends javax.swing.JPanel {
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JTable jTable1;
-    private javax.swing.JTextField jTextField3;
+    private javax.swing.JPanel tblMaterial;
     private javax.swing.JScrollPane tblMateriales;
     private javax.swing.JTextField txtAnio;
-    private javax.swing.JPanel txtAutor;
+    private javax.swing.JTextField txtAutor;
     private javax.swing.JTextField txtCodigo;
     private javax.swing.JTextField txtExtra1;
     private javax.swing.JTextField txtExtra2;
