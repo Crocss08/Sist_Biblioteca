@@ -9,7 +9,7 @@ import java.sql.ResultSet;
 public class AutenticacionDAO {
     private final String URL = "jdbc:mysql://localhost:3306/biblioteca";
     private final String USER = "root";
-    private final String PASSWORD = "contra";
+    private final String PASSWORD = "40252334";
 
     public Connection getConexion() throws Exception {
         Class.forName("com.mysql.cj.jdbc.Driver");
