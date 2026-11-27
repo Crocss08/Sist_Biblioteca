@@ -8,7 +8,7 @@ import java.sql.Types;
 import java.util.ArrayList;
 import java.util.List;
 
-public class MaterialDAO {
+public class MaterialDAO implements IMaterialDAO {
     private final String URL = "jdbc:mysql://localhost:3306/biblioteca";
     private final String USER = "root";
     private final String PASSWORD = "40252334";
@@ -84,17 +84,17 @@ public class MaterialDAO {
 
     // Llama a sp_eliminar_material (parámetro de salida: filas eliminadas)
     public boolean eliminarMaterial(int codigo) {
-        String sql = "{CALL sp_eliminar_material(?, ?)}";
-        try (Connection con = getConexion();
-             CallableStatement cs = con.prepareCall(sql)) {
-            cs.setInt(1, codigo);
-            cs.registerOutParameter(2, Types.INTEGER);
-            cs.execute();
-            return cs.getInt(2) > 0;
-        } catch (Exception e) {
-            System.out.println("Error al eliminar: " + e.getMessage());
-            return false;
+    String sql = "{CALL sp_eliminar_material(?)}";
+    try (Connection con = getConexion();
+         CallableStatement cs = con.prepareCall(sql)) {
+        cs.setInt(1, codigo);
+        try (ResultSet rs = cs.executeQuery()) {
+            return rs.next() && rs.getInt("filas") > 0;
         }
+    } catch (Exception e) {
+        System.out.println("Error al eliminar: " + e.getMessage());
+        return false;
+    }
     }
 
     // Convierte cada fila en un Libro, Revista o Tesis
